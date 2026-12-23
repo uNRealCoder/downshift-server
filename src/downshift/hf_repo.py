@@ -5,6 +5,7 @@ head), the pooling recipe, and the tokenizer and labels for text input. Needs tr
 import json
 import logging
 from pathlib import Path
+from typing import Any
 
 from transformers import (
     AutoConfig,
@@ -136,7 +137,7 @@ def load_pretrained(
     auto_class = _TASK_HEADS[head] if head is not None else AutoModel
     # Prefer safetensors over a pickled pytorch_model.bin next to it.
     safetensors = any(Path(path).glob("*.safetensors"))
-    kwargs = {"use_safetensors": True} if safetensors else {}
+    kwargs: dict[str, Any] = {"use_safetensors": True} if safetensors else {}
     model: PreTrainedModel
     if generator is None:
         model = auto_class.from_pretrained(path, local_files_only=True, **kwargs)
@@ -147,7 +148,7 @@ def load_pretrained(
     return model
 
 
-def _load_backbone(path: str, **kwargs: bool) -> PreTrainedModel:
+def _load_backbone(path: str, **kwargs: Any) -> PreTrainedModel:
     """The backbone of a text-generating repo, without lm_head. The transformers load report
     would flag lm_head, so it is silenced and its other keys logged again."""
     hf_logger = logging.getLogger("transformers")

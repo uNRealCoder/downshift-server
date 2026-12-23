@@ -5,9 +5,21 @@ All notable changes to this project are documented here. Format follows
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-23
+
+### Added
+
+- The weekly workflow `compatibility-matrix.yml` is back. It opens a pull request with the new matrix and merges it. If the status of a model is worse than before, the pull request stays open and the job fails.
+
+### Fixed
+
+- The `gnn` extra now needs `torch<2.16`. torch 2.16 removed `torch.jit.script`, which torch-geometric 2.8.1 and earlier call at import, so a PyG model stopped with an `AttributeError`. The core package and the other extras have no such limit. A later release removes the limit when a torch-geometric with a fix is available.
+
 ### Changed
 
 - The error for a Hugging Face hub id now tells you to run `hf download`. The old `huggingface-cli` command does not work with `huggingface_hub` 1.x. The README, `docs/cli.md` and `llms.txt` use `hf download` too.
+- `scripts/gen_matrix.py` ends with exit code `1` if the status of a model is worse than in the old `docs/compatibility.md`.
+- The weekly workflow `real-models.yml` opens a pull request with the new table. `scripts/check_real_models.py` keeps the old row of a model that it cannot download.
 
 ## 1.0.0 - 2026-11-24
 

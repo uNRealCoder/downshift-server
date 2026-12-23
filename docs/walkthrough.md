@@ -9,7 +9,7 @@ Every command here ran on a clean clone. The numbers in your output can differ a
 Install a CPU build of torch, then install the package in editable mode.
 
 ```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
 pip install -e ".[dev,gnn,hf,fast]"
 downshift --version
 ```

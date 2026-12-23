@@ -1,0 +1,52 @@
+name: Compatibility matrix
+
+# The matrix is the core claim of the project. An old matrix is worse than no matrix. The job
+# regenerates it every week against the current torch and onnxruntime. It opens a pull request and
+# merges it. If the status of a model is worse than before, the pull request stays open and the job
+# fails, so that a person can read the change.
+#
+# "[skip ci]" in the commit message stops the CI workflow for the pull request and for the merge.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu  # the cap of the gnn extra
+      - run: pip install -e ".[dev,gnn,hf]"
+      - id: matrix
+        run: python scripts/gen_matrix.py
+      # This step also runs after a worse status (exit code 1), but not after a failed install.
+      - id: pr
+        if: ${{ !cancelled() && steps.matrix.outcome != 'skipped' }}
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "docs: regenerate compatibility matrix [skip ci]"
+          title: "docs: regenerate compatibility matrix [skip ci]"
+          body: >-
+            Automated run of `scripts/gen_matrix.py`. If this pull request stays open, the status of
+            a model is worse than before. Read the log of the workflow run.
+          branch: ci/compatibility-matrix
+          add-paths: |
+            docs/compatibility.md
+            README.md
+      # No status function in this condition: a failed matrix step skips the merge.
+      - if: steps.pr.outputs.pull-request-number && steps.pr.outputs.pull-request-operation != 'closed'
+        run: >-
+          gh pr merge "$PR" --squash --delete-branch
+          --subject "docs: regenerate compatibility matrix (#$PR) [skip ci]"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}

@@ -8,7 +8,7 @@ Thank you for your help. This page tells you how to make a change that the proje
 2. Install a CPU build of torch:
 
    ```bash
-   pip install torch --index-url https://download.pytorch.org/whl/cpu
+   pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
    ```
 
 3. Install the package in editable mode:

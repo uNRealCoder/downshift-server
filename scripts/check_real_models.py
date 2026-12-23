@@ -6,7 +6,8 @@ Run from the repository root:
 
 Each model runs in its own subprocess, one at a time, so the memory is free between models.
 A full run replaces the "Tested real models" section of docs/compatibility.md and writes the
-raw `check --json` results to --out. Exit code: 0 if no model FAILED or crashed, else 1.
+raw `check --json` results to --out. If a model is not downloaded, its old row stays.
+Exit code: 0 if no model FAILED or crashed, else 1.
 """
 
 from __future__ import annotations
@@ -78,14 +79,14 @@ def resolve(spec: dict) -> tuple[str | None, str]:
     if spec.get("local") and local.is_dir():
         return str(local), ""
     if kind == "local":
-        return None, "not downloaded"
+        return None, NOT_DOWNLOADED
     try:
         from huggingface_hub import snapshot_download
 
         return snapshot_download(spec["id"]), ""
     except Exception as error:  # a network or hub error must not stop the run
         print(f"download of {spec['id']} failed: {error}", file=sys.stderr)
-        return None, "not downloaded"
+        return None, NOT_DOWNLOADED
 
 
 def run_check(spec: dict, target: str) -> dict:
@@ -136,7 +137,18 @@ def table_row(spec: dict, result: dict) -> str:
     )
 
 
-def render_section(specs: list[dict], results: list[dict]) -> str:
+def old_rows(text: str) -> dict[str, str]:
+    """Return the rows of the published table, by model id."""
+    lines = text.partition(START)[2].partition(END)[0].splitlines()
+    return {line.split("`")[1]: line for line in lines if line.startswith("| `")}
+
+
+def render_section(specs: list[dict], results: list[dict], old: dict[str, str]) -> str:
+    kept = [
+        s["id"]
+        for s, r in zip(specs, results, strict=True)
+        if r.get("note") == NOT_DOWNLOADED and s["id"] in old
+    ]
     versions = ", ".join(f"{name} {_dist_version(name)}" for name in VERSIONED)
     lines = [
         START,
@@ -150,7 +162,16 @@ def render_section(specs: list[dict], results: list[dict]) -> str:
         "| Model | Family | Verdict | Rows | Max abs err | Min cosine | Backend | Seconds |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    lines += [table_row(s, r) for s, r in zip(specs, results, strict=True)]
+    lines += [
+        old[s["id"]] if s["id"] in kept else table_row(s, r)
+        for s, r in zip(specs, results, strict=True)
+    ]
+    if kept:
+        ids = ", ".join(f"`{model}`" for model in kept)
+        lines += [
+            "",
+            f"This run did not download these models. Their rows are from an earlier run: {ids}.",
+        ]
     notes = [
         f"- `{s['id']}`: {r['verdict'].get('reason')}"
         for s, r in zip(specs, results, strict=True)
@@ -163,6 +184,7 @@ def render_section(specs: list[dict], results: list[dict]) -> str:
 
 
 NOT_INSTALLED = "not installed"
+NOT_DOWNLOADED = "not downloaded"
 
 
 def _dist_version(name: str) -> str:
@@ -214,7 +236,7 @@ def main() -> int:
     }
     args.out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     if not args.only:
-        write_docs(render_section(specs, results))
+        write_docs(render_section(specs, results, old_rows(DOCS.read_text(encoding="utf-8"))))
 
     failed = [
         s["id"]
