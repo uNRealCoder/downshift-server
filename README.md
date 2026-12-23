@@ -56,6 +56,8 @@ pip install "downshift-server[fast]"    # + pybase64, about 12x faster base64 te
 pip install "downshift-server[all]"     # hf, gnn and fast
 ```
 
+For the `gnn` or `all` extra, use `"torch<2.16"` in the first command. torch-geometric 2.8.1 and earlier do not import with torch 2.16.
+
 For a GPU, install a CUDA build of torch, and install `onnxruntime-gpu` in place of `onnxruntime`. Refer to [`docs/production.md`](docs/production.md#gpu).
 
 Downshift needs Python 3.12 to 3.14. If the `downshift` command is not on `PATH`, use `python -m downshift`.

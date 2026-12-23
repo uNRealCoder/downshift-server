@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "downshift-server"
-version = "1.0.0"
+version = "1.0.1"
 description = "Serve PyTorch models over HTTP through ONNX Runtime. Downshift verifies each export against PyTorch before it serves, and it falls back to eager PyTorch."
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
@@ -50,6 +50,7 @@ dev = [
 ]
 gnn = [
     "torch-geometric>=2.7",  # the floor job tests 2.7.0; torch-geometric 2.5 EdgeIndex fails under torch.export of torch 2.8 (FakeTensor)
+    "torch<2.16",  # torch 2.16 removed torch.jit.script, which torch-geometric 2.8.1 and earlier call at import; remove the cap when a fixed torch-geometric is released
 ]
 hf = [
     "transformers>=5.17",

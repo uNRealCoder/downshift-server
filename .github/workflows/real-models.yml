@@ -1,7 +1,8 @@
 name: Real models
 
-# Checks real public models and publishes the table. The job does not commit. Read the artifact
-# and copy docs/compatibility.md and the JSON file if the result is good.
+# Checks real public models and opens a pull request with the new table. The job does not merge.
+# Read the pull request and merge it if the result is good. "[skip ci]" in the commit message stops
+# the CI workflow for the pull request.
 
 on:
   schedule:
@@ -12,27 +13,34 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/huggingface
           key: hf-real-models-${{ github.run_id }}
           restore-keys: hf-real-models-
-      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install "torch<2.16" torchvision --index-url https://download.pytorch.org/whl/cpu  # the cap of the gnn extra
       - run: pip install -e ".[hf,gnn,fast]"
-      - run: python scripts/check_real_models.py
-      - if: always()
-        run: git diff docs/compatibility.md > real-models.diff
-      - if: always()
-        uses: actions/upload-artifact@v4
+      - id: check
+        run: python scripts/check_real_models.py
+      # This step also runs if a model FAILED or crashed, but not after a failed install.
+      - if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        uses: peter-evans/create-pull-request@v8
         with:
-          name: real-models
-          path: |
-            bench/results/v1.0.0/real_models.json
+          commit-message: "docs: refresh the tested real models [skip ci]"
+          title: "docs: refresh the tested real models [skip ci]"
+          body: >-
+            Automated run of `scripts/check_real_models.py`. Result of the script:
+            ${{ steps.check.outcome }}. Read the table before you merge.
+          branch: ci/real-models
+          add-paths: |
             docs/compatibility.md
-            real-models.diff
+            bench/results/v1.0.0/real_models.json

@@ -1,7 +1,8 @@
 """Run downshift.check on each fixture in tests/models and write docs/compatibility.md.
 
 Usage: python scripts/gen_matrix.py   (from a checkout. It works with or without pip install)
-The exit code is always 0. This is a report and not a gate.
+Exit code: 1 if the status of a model is worse than in the old docs/compatibility.md, else 0. The
+script writes the files in both cases.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ K = 8
 VERSIONED = ("torch", "onnx", "onnxruntime", "torch_geometric", "transformers")
 COLUMNS = ("Model", "Hazard", "Family", "Export", "Capture", "Numerics", "Shape-general", "Backend")
 DASH = "—"
+RANK = {"CLEAN": 3, "DEGRADED": 2, "FAILED": 1}  # a skipped row has rank 0
 
 LEGEND = (
     "**CLEAN**: The model exports, matches PyTorch on every sample, and works on shapes that "
@@ -138,6 +140,26 @@ def render_table(rows: list[Row]) -> str:
     return "\n".join(lines)
 
 
+def _statuses(text: str) -> dict[str, str]:
+    """Return the Export cell of each model in the text of docs/compatibility.md."""
+    rows = [
+        line.strip("| ").split(" | ")
+        for line in text.split(REAL_START, 1)[0].splitlines()
+        if line.startswith("| `")
+    ]
+    return {row[0].strip("`"): row[COLUMNS.index("Export")] for row in rows}
+
+
+def regressions(old: str, new: str) -> list[str]:
+    """List the models whose status is worse in the new text. A deleted fixture does not count."""
+    before, after = _statuses(old), _statuses(new)
+    return [
+        f"{name}: {before[name]} -> {status}"
+        for name, status in after.items()
+        if RANK.get(status, 0) < RANK.get(before.get(name, ""), 0)
+    ]
+
+
 def update_readme(rows: list[Row]) -> None:
     text = README.read_text(encoding="utf-8")
     if MATRIX_START not in text or MATRIX_END not in text:
@@ -164,7 +186,10 @@ def main() -> int:
     OUTPUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUTPUT}", file=sys.stderr)
     update_readme(rows)
-    return 0
+    worse = regressions(old, text)
+    if worse:
+        print("The status is worse for: " + "; ".join(worse), file=sys.stderr)
+    return 1 if worse else 0
 
 
 if __name__ == "__main__":

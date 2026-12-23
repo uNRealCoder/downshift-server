@@ -4,7 +4,7 @@ This file is for coding agents that work in this repository. To use downshift as
 
 ## Set up
 
-1. Install a CPU build of torch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+1. Install a CPU build of torch: `pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu`.
 2. Install the package in editable mode: `pip install -e ".[dev,gnn,hf,fast]"`.
 3. The tests import `src` first (`pythonpath` in `pyproject.toml`), so a non-editable `downshift-server` does not hide your changes.
 
