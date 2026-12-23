@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-07",
+  "date": "2026-12-23",
   "versions": {
-    "torch": "2.14.0",
-    "onnx": "1.22.0",
-    "onnxruntime": "1.30.0",
-    "transformers": "5.17.0",
-    "torch_geometric": "2.8.0.post1",
+    "torch": "2.15.0+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "transformers": "5.27.1",
+    "torch_geometric": "2.8.1",
     "torchvision": "0.29.2+cpu"
   },
   "models": [
@@ -13,7 +13,7 @@
       "id": "sentence-transformers/all-MiniLM-L6-v2",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 19.2,
+      "seconds": 13.1,
       "verdict": {
         "status": "CLEAN",
         "model_family": "hf",
@@ -52,7 +52,7 @@
         "numerics": {
           "samples_tested": 8,
           "max_abs_err": 2.384185791015625e-07,
-          "max_rel_err": 0.005889608506136842,
+          "max_rel_err": 0.0012670352313543794,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -60,7 +60,7 @@
           "tolerance_dtype": "float32",
           "tolerance_overridden": false,
           "baseline_failed": false,
-          "min_cosine": 0.9999999999994024,
+          "min_cosine": 0.9999999999994573,
           "tolerance_cosine": 0.9999,
           "worst": {
             "sample": 7,
@@ -286,7 +286,7 @@
       "id": "BAAI/bge-small-en-v1.5",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 21.9,
+      "seconds": 15.7,
       "verdict": {
         "status": "CLEAN",
         "model_family": "hf",
@@ -323,8 +323,8 @@
         },
         "numerics": {
           "samples_tested": 8,
-          "max_abs_err": 2.980232238769531e-07,
-          "max_rel_err": 0.010267709660577091,
+          "max_abs_err": 2.384185791015625e-07,
+          "max_rel_err": 0.0060085571123548705,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -332,25 +332,25 @@
           "tolerance_dtype": "float32",
           "tolerance_overridden": false,
           "baseline_failed": false,
-          "min_cosine": 0.9999999999989986,
+          "min_cosine": 0.9999999999989724,
           "tolerance_cosine": 0.9999,
           "worst": {
-            "sample": 7,
+            "sample": 4,
             "output": 0,
             "index": [
-              2,
+              0,
               99
             ],
-            "expected": 0.35514581203460693,
-            "got": 0.3551461100578308,
+            "expected": 0.29096707701683044,
+            "got": 0.29096731543540955,
             "input_shapes": [
               [
-                4,
-                3
+                1,
+                2
               ],
               [
-                4,
-                3
+                1,
+                2
               ]
             ]
           },
@@ -493,7 +493,7 @@
         "shape_generalization": true,
         "shape_generalization_reason": null,
         "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 2.98e-07)",
+        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 2.38e-07)",
         "input_names": [
           "input_ids",
           "attention_mask"
@@ -558,7 +558,7 @@
       "id": "intfloat/e5-small-v2",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 21.8,
+      "seconds": 15.9,
       "verdict": {
         "status": "CLEAN",
         "model_family": "hf",
@@ -596,8 +596,8 @@
         },
         "numerics": {
           "samples_tested": 8,
-          "max_abs_err": 2.421438694000244e-07,
-          "max_rel_err": 0.005363694720869738,
+          "max_abs_err": 2.5704503059387207e-07,
+          "max_rel_err": 0.006570585458320589,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -605,24 +605,24 @@
           "tolerance_dtype": "float32",
           "tolerance_overridden": false,
           "baseline_failed": false,
-          "min_cosine": 0.9999999999990057,
+          "min_cosine": 0.9999999999989906,
           "tolerance_cosine": 0.9999,
           "worst": {
-            "sample": 5,
+            "sample": 6,
             "output": 0,
             "index": [
-              1,
-              282
+              0,
+              45
             ],
-            "expected": 0.01892085187137127,
-            "got": 0.01892060972750187,
+            "expected": 0.036224231123924255,
+            "got": 0.03622397407889366,
             "input_shapes": [
               [
-                3,
+                1,
                 16
               ],
               [
-                3,
+                1,
                 16
               ]
             ]
@@ -766,7 +766,7 @@
         "shape_generalization": true,
         "shape_generalization_reason": null,
         "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 2.42e-07)",
+        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 2.57e-07)",
         "input_names": [
           "input_ids",
           "attention_mask"
@@ -831,7 +831,7 @@
       "id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 20.4,
+      "seconds": 14.9,
       "verdict": {
         "status": "CLEAN",
         "model_family": "hf",
@@ -866,8 +866,8 @@
         },
         "numerics": {
           "samples_tested": 8,
-          "max_abs_err": 1.3172626495361328e-05,
-          "max_rel_err": 1.3455831187553595e-05,
+          "max_abs_err": 1.2755393981933594e-05,
+          "max_rel_err": 1.827446497848564e-05,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -878,22 +878,22 @@
           "min_cosine": null,
           "tolerance_cosine": null,
           "worst": {
-            "sample": 3,
+            "sample": 7,
             "output": 0,
             "index": [
-              0,
+              3,
               1
             ],
-            "expected": 0.9789530038833618,
-            "got": 0.9789398312568665,
+            "expected": 1.0421812534332275,
+            "got": 1.0421940088272095,
             "input_shapes": [
               [
-                1,
-                1
+                4,
+                3
               ],
               [
-                1,
-                1
+                4,
+                3
               ]
             ]
           },
@@ -1036,7 +1036,7 @@
         "shape_generalization": true,
         "shape_generalization_reason": null,
         "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 1.32e-05)",
+        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 1.28e-05)",
         "input_names": [
           "input_ids",
           "attention_mask"
@@ -1101,7 +1101,7 @@
       "id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 18.6,
+      "seconds": 12.0,
       "verdict": {
         "status": "CLEAN",
         "model_family": "hf",
@@ -1149,22 +1149,22 @@
           "min_cosine": null,
           "tolerance_cosine": null,
           "worst": {
-            "sample": 7,
+            "sample": 2,
             "output": 0,
             "index": [
-              3,
+              1,
               0
             ],
-            "expected": -8.942428588867188,
-            "got": -8.942435264587402,
+            "expected": -9.926040649414062,
+            "got": -9.926047325134277,
             "input_shapes": [
               [
-                4,
-                3
+                3,
+                9
               ],
               [
-                4,
-                3
+                3,
+                9
               ]
             ]
           },
@@ -1370,287 +1370,14 @@
     },
     {
       "id": "meta-llama/Prompt-Guard-86M",
-      "outcome": "ok",
-      "exit_code": 0,
-      "seconds": 39.0,
-      "verdict": {
-        "status": "CLEAN",
-        "model_family": "hf",
-        "capture_strategy": "strict=False",
-        "opset": 20,
-        "op_types": {
-          "Reshape": 169,
-          "Add": 147,
-          "Transpose": 144,
-          "MatMul": 144,
-          "Div": 38,
-          "LayerNormalization": 26,
-          "Expand": 26,
-          "Tile": 24,
-          "GatherElements": 24,
-          "Where": 14,
-          "Gelu": 13,
-          "Softmax": 12,
-          "Unsqueeze": 8,
-          "Concat": 8,
-          "Cast": 6,
-          "Squeeze": 5,
-          "Mul": 5,
-          "Shape": 2,
-          "Gather": 2,
-          "Clip": 2,
-          "Gemm": 2,
-          "Range": 1,
-          "Sub": 1,
-          "Sign": 1,
-          "Less": 1,
-          "Greater": 1,
-          "And": 1,
-          "Abs": 1,
-          "Log": 1,
-          "Ceil": 1,
-          "LessOrEqual": 1,
-          "Neg": 1,
-          "Not": 1
-        },
-        "numerics": {
-          "samples_tested": 8,
-          "max_abs_err": 6.008148193359375e-05,
-          "max_rel_err": 7.106468608342965e-05,
-          "failures": 0,
-          "shape_generalization": true,
-          "tolerance_abs": 0.0001,
-          "tolerance_rel": 0.001,
-          "tolerance_dtype": "float32",
-          "tolerance_overridden": false,
-          "baseline_failed": false,
-          "min_cosine": null,
-          "tolerance_cosine": null,
-          "worst": {
-            "sample": 5,
-            "output": 0,
-            "index": [
-              2,
-              0
-            ],
-            "expected": 3.519460678100586,
-            "got": 3.5195207595825195,
-            "input_shapes": [
-              [
-                3,
-                16
-              ],
-              [
-                3,
-                16
-              ]
-            ]
-          },
-          "sample_shapes": [
-            [
-              [
-                2,
-                8
-              ],
-              [
-                2,
-                8
-              ]
-            ],
-            [
-              [
-                1,
-                512
-              ],
-              [
-                1,
-                512
-              ]
-            ],
-            [
-              [
-                3,
-                9
-              ],
-              [
-                3,
-                9
-              ]
-            ],
-            [
-              [
-                1,
-                1
-              ],
-              [
-                1,
-                1
-              ]
-            ],
-            [
-              [
-                1,
-                2
-              ],
-              [
-                1,
-                2
-              ]
-            ],
-            [
-              [
-                3,
-                16
-              ],
-              [
-                3,
-                16
-              ]
-            ],
-            [
-              [
-                1,
-                16
-              ],
-              [
-                1,
-                16
-              ]
-            ],
-            [
-              [
-                4,
-                3
-              ],
-              [
-                4,
-                3
-              ]
-            ]
-          ],
-          "output_shapes": [
-            [
-              [
-                2,
-                3
-              ]
-            ],
-            [
-              [
-                1,
-                3
-              ]
-            ],
-            [
-              [
-                3,
-                3
-              ]
-            ],
-            [
-              [
-                1,
-                3
-              ]
-            ],
-            [
-              [
-                1,
-                3
-              ]
-            ],
-            [
-              [
-                3,
-                3
-              ]
-            ],
-            [
-              [
-                1,
-                3
-              ]
-            ],
-            [
-              [
-                4,
-                3
-              ]
-            ]
-          ],
-          "seed": 0,
-          "notes": [],
-          "passed": true
-        },
-        "shape_generalization": true,
-        "shape_generalization_reason": null,
-        "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 6.01e-05)",
-        "input_names": [
-          "input_ids",
-          "attention_mask"
-        ],
-        "dynamic_dims": {
-          "input_ids": [
-            0,
-            1
-          ],
-          "attention_mask": [
-            0,
-            1
-          ]
-        },
-        "axes": [
-          {
-            "input": "input_ids",
-            "axis": 0,
-            "name": "batch",
-            "served_min": 1,
-            "served_max": 4096,
-            "sampled_min": 1,
-            "sampled_max": 4
-          },
-          {
-            "input": "input_ids",
-            "axis": 1,
-            "name": "seq",
-            "served_min": 1,
-            "served_max": 512,
-            "sampled_min": 1,
-            "sampled_max": 512
-          },
-          {
-            "input": "attention_mask",
-            "axis": 0,
-            "name": "batch",
-            "served_min": 1,
-            "served_max": 4096,
-            "sampled_min": 1,
-            "sampled_max": 4
-          },
-          {
-            "input": "attention_mask",
-            "axis": 1,
-            "name": "seq",
-            "served_min": 1,
-            "served_max": 512,
-            "sampled_min": 1,
-            "sampled_max": 512
-          }
-        ],
-        "output_axes": [],
-        "unsupported_ops": [],
-        "warnings": [],
-        "row_independent": true,
-        "row_reason": null,
-        "onnx_path": null
-      }
+      "outcome": "skipped",
+      "note": "not downloaded"
     },
     {
       "id": "torchvision/resnet18",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 10.6,
+      "seconds": 8.3,
       "verdict": {
         "status": "CLEAN",
         "model_family": "generic",
@@ -1667,8 +1394,8 @@
         },
         "numerics": {
           "samples_tested": 8,
-          "max_abs_err": 3.814697265625e-06,
-          "max_rel_err": 0.004866292896303196,
+          "max_abs_err": 5.245208740234375e-06,
+          "max_rel_err": 0.008422033616939507,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -1679,17 +1406,17 @@
           "min_cosine": null,
           "tolerance_cosine": null,
           "worst": {
-            "sample": 2,
+            "sample": 3,
             "output": 0,
             "index": [
-              2,
-              377
+              0,
+              548
             ],
-            "expected": -3.285567283630371,
-            "got": -3.2855710983276367,
+            "expected": -2.667593002319336,
+            "got": -2.6675877571105957,
             "input_shapes": [
               [
-                3,
+                2,
                 3,
                 224,
                 224
@@ -1819,7 +1546,7 @@
         "shape_generalization": true,
         "shape_generalization_reason": null,
         "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 3.81e-06)",
+        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 5.25e-06)",
         "input_names": [
           "x"
         ],
@@ -1853,7 +1580,7 @@
       "id": "pyg/GCN (tests/models/gnn_gcn)",
       "outcome": "ok",
       "exit_code": 0,
-      "seconds": 17.6,
+      "seconds": 8.4,
       "verdict": {
         "status": "CLEAN",
         "model_family": "pyg",
@@ -1886,8 +1613,8 @@
         },
         "numerics": {
           "samples_tested": 8,
-          "max_abs_err": 1.1920928955078125e-07,
-          "max_rel_err": 1.7671605231703866e-05,
+          "max_abs_err": 2.384185791015625e-07,
+          "max_rel_err": 1.1963135679503955e-05,
           "failures": 0,
           "shape_generalization": true,
           "tolerance_abs": 0.0001,
@@ -1901,11 +1628,11 @@
             "sample": 4,
             "output": 0,
             "index": [
-              0,
-              3
+              6,
+              1
             ],
-            "expected": 1.3132822513580322,
-            "got": 1.3132823705673218,
+            "expected": -2.5545356273651123,
+            "got": -2.5545358657836914,
             "input_shapes": [
               [
                 12,
@@ -2056,7 +1783,7 @@
         "shape_generalization": true,
         "shape_generalization_reason": null,
         "recommended_backend": "onnxruntime",
-        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 1.19e-07)",
+        "reason": "exported via strict=False; numerics ok across 8 samples (max abs err 2.38e-07)",
         "input_names": [
           "x",
           "edge_index"
